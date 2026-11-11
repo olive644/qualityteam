@@ -5,6 +5,7 @@ import BoardPage from "./pages/BoardPage.js";
 import PeoplePage from "./pages/PeoplePage.js";
 import WorkloadPage from "./pages/WorkloadPage.js";
 import MiiPage from "./pages/MiiPage.js";
+import ChecklistRecebimentoPage from "./pages/ChecklistRecebimentoPage.js";
 
 // three.js is heavy and only needed here, so keep it out of the main bundle.
 const OfficePage = lazy(() => import("./pages/OfficePage.js"));
@@ -36,6 +37,9 @@ export default function App() {
         <NavLink to="/mii" className={navClass}>
           Consulta MII
         </NavLink>
+        <NavLink to="/checklist-recebimento" className={navClass}>
+          Checklist Recebimento
+        </NavLink>
       </aside>
       <main className="main">
         <Routes>
@@ -44,6 +48,7 @@ export default function App() {
           <Route path="/people" element={<PeoplePage />} />
           <Route path="/workload" element={<WorkloadPage />} />
           <Route path="/mii" element={<MiiPage />} />
+          <Route path="/checklist-recebimento" element={<ChecklistRecebimentoPage />} />
           <Route
             path="/office"
             element={
