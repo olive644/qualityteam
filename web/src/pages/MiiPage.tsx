@@ -15,6 +15,7 @@ interface LoteResult {
   ordem: string;
   status: string;
   movimento?: string;
+  movimento_erro?: string;
   qtd: string;
   uom: string;
   erro?: string;
@@ -270,12 +271,12 @@ export default function MiiPage() {
                         borderBottom: "1px solid var(--border)",
                       }}>
                         {campos.map(k => (
-                          <td key={k} style={{ padding: "8px 14px", whiteSpace: "nowrap" }}>
+                          <td key={k} title={k === "movimento" ? r.movimento_erro : undefined} style={{ padding: "8px 14px", whiteSpace: "nowrap" }}>
                             {k === "lote" && r.erro
                               ? <span title={r.erro} style={{ color: "var(--red)", cursor: "help" }}>
                                   {r.lote} ⚠
                                 </span>
-                              : r[k] || <span style={{ color: "var(--border)" }}>—</span>
+                              : r[k] || <span style={{ color: "var(--muted)" }}>{k === "movimento" && r.movimento_erro ? "Indisponível" : "—"}</span>
                             }
                           </td>
                         ))}
