@@ -14,6 +14,7 @@ interface LoteResult {
   descricao: string;
   ordem: string;
   status: string;
+  movimento?: string;
   qtd: string;
   uom: string;
   erro?: string;
@@ -26,6 +27,7 @@ const CAMPOS = [
   { key: "descricao", label: "Descrição" },
   { key: "ordem",     label: "Ordem"     },
   { key: "status",    label: "Status"    },
+  { key: "movimento", label: "Tipo de movimento" },
   { key: "qtd",       label: "Qtd"       },
   { key: "uom",       label: "UOM"       },
 ] as const;
@@ -62,7 +64,7 @@ function resultsToCsv(results: LoteResult[], campos: CampoKey[]): string {
 export default function MiiPage() {
   const [serverOk, setServerOk]       = useState<boolean | null>(null);
   const [lotesInput, setLotesInput]   = useState("");
-  const [campos, setCampos]           = useState<CampoKey[]>(["lote","maquina","produto","status"]);
+  const [campos, setCampos]           = useState<CampoKey[]>(["lote","maquina","produto","status","movimento"]);
   const [resultados, setResultados]   = useState<LoteResult[]>([]);
   const [loading, setLoading]         = useState(false);
   const [progresso, setProgresso]     = useState({ atual: 0, total: 0 });
