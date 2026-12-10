@@ -38,6 +38,7 @@ type CampoKey = typeof CAMPOS[number]["key"];
 // ─── Config ───────────────────────────────────────────────────────────────────
 
 const API_BASE = "http://localhost:3000";
+const MIN_MOVEMENT_VERSION = "2026.12.10.2";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -64,6 +65,7 @@ function resultsToCsv(results: LoteResult[], campos: CampoKey[]): string {
 
 export default function MiiPage() {
   const [serverOk, setServerOk]       = useState<boolean | null>(null);
+  const [serverVersion, setServerVersion] = useState<string | null>(null);
   const [lotesInput, setLotesInput]   = useState("");
   const [campos, setCampos]           = useState<CampoKey[]>(["lote","maquina","produto","status","movimento"]);
   const [resultados, setResultados]   = useState<LoteResult[]>([]);
@@ -75,8 +77,10 @@ export default function MiiPage() {
   // Verifica se api_mii.py está rodando
   async function checarServidor() {
     setServerOk(null);
+    setServerVersion(null);
     try {
-      await apiFetch<{ status: string }>("/ping");
+      const { versao } = await apiFetch<{ versao?: string }>("/ping");
+      setServerVersion(versao ?? null);
       setServerOk(true);
     } catch {
       setServerOk(false);
@@ -143,6 +147,7 @@ export default function MiiPage() {
     URL.revokeObjectURL(url);
   }
 
+  const oldServer = serverOk && (!serverVersion || serverVersion.localeCompare(MIN_MOVEMENT_VERSION, undefined, { numeric: true }) < 0);
   const errosCount = resultados.filter(r => r.erro).length;
   const okCount = resultados.length - errosCount;
 
@@ -158,7 +163,7 @@ export default function MiiPage() {
           <p style={{ margin: "4px 0 0", color: "var(--muted)", fontSize: 13 }}>
             SAP MII · {
               serverOk === null ? "Verificando servidor..." :
-              serverOk ? <span style={{ color: "var(--green)" }}>api_mii.py rodando ✓</span> :
+              serverOk ? <span style={{ color: "var(--green)" }}>api_mii.py {serverVersion || "sem versão"} rodando ✓</span> :
               <span style={{ color: "var(--red)" }}>Servidor offline</span>
             }
           </p>
@@ -167,6 +172,13 @@ export default function MiiPage() {
           Verificar servidor
         </button>
       </div>
+
+      {oldServer && (
+        <div className="alert alert-red" role="status" style={{ marginBottom: 20 }}>
+          A API local precisa da versão {MIN_MOVEMENT_VERSION} ou superior para consultar o Campo 1.
+          Atualize o script e reinicie o BAT. Depois, clique em Verificar servidor.
+        </div>
+      )}
 
       {/* Banner: servidor offline */}
       {serverOk === false && (
